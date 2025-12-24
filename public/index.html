@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chance Duel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>Chance Duel</h1>
+        <p class="sub">Multiplayer rooms • Ready up • Turn-based “pull”</p>
+      </header>
+
+      <section id="screenHome" class="card">
+        <h2>Join or Create</h2>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>👤 Account</h3>
+
+            <div id="accountLoggedOut">
+              <div class="row">
+                <label>Username (3-16, a-z 0-9 _)</label>
+                <input id="authUser" placeholder="Name" maxlength="16" />
+              </div>
+              <div class="row">
+                <label>Password (min 6)</label>
+                <input id="authPass" type="password" placeholder="Password" />
+              </div>
+
+              <div class="actions">
+                <button id="registerBtn" class="ghost">Register</button>
+                <button id="loginBtn" class="primary">Login</button>
+              </div>
+
+              <p id="authMsg" class="msg"></p>
+              <p class="hint">If you log in, your name + leaderboard uses your account (not device-id).</p>
+            </div>
+
+            <div id="accountLoggedIn" class="hidden">
+              <div class="item">
+                <div>
+                  <strong>Logged in as</strong>
+                  <div class="hint" id="whoami">—</div>
+                </div>
+                <div>
+                  <button id="logoutBtn" class="danger">Logout</button>
+                </div>
+              </div>
+              <p class="hint">Your room name is your username.</p>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Game</h3>
+
+            <div class="row">
+              <label>Your name</label>
+              <input id="nameInput" placeholder="Amir" maxlength="16" />
+            </div>
+
+            <div class="grid2">
+              <div class="box">
+                <h3>Create room</h3>
+                <button id="createBtn">Create</button>
+                <p class="hint">You’ll become host.</p>
+              </div>
+
+              <div class="box">
+                <h3>Join room</h3>
+                <input id="codeInput" placeholder="ROOM CODE" maxlength="6" />
+                <button id="joinBtn">Join</button>
+                <p class="hint">Ask the host for the 6-letter code.</p>
+              </div>
+            </div>
+
+            <p id="homeMsg" class="msg"></p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>🏆 Leaderboard (Saved)</h3>
+        <div id="leaderboardList" class="list"></div>
+        <p class="hint">Top 10 by points (account if logged in, otherwise device-id).</p>
+      </section>
+
+      <section id="screenRoom" class="card hidden">
+        <div class="roomHeader">
+          <div>
+            <h2>Room: <span id="roomCodeLabel">------</span></h2>
+            <p id="roomPhase" class="sub"></p>
+          </div>
+          <div class="roomButtons">
+            <button id="adminOpenBtn" class="ghost">Admin</button>
+            <button id="copyBtn" class="ghost">Copy Code</button>
+            <button id="leaveBtn" class="danger">Leave</button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>Players</h3>
+            <div id="playersList" class="list"></div>
+
+            <div class="actions">
+              <label class="toggle">
+                <input type="checkbox" id="readyToggle" />
+                <span>Ready</span>
+              </label>
+
+              <button id="startBtn" class="primary hidden">Start Round (Host)</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3>🎙️ Voice Chat</h3>
+            <div class="voiceRow">
+              <button id="voiceJoinBtn" class="primary">Join Voice</button>
+              <button id="voiceLeaveBtn" class="danger" disabled>Leave Voice</button>
+              <button id="voiceMuteBtn" class="ghost" disabled>Mute</button>
+            </div>
+            <div class="hint" id="voiceStatus">Not connected to voice.</div>
+
+            <div class="divider"></div>
+            <h4>People talking</h4>
+            <div id="voicePeers" class="list"></div>
+          </div>
+
+          <div class="box">
+            <h3>Match</h3>
+            <div class="big" id="turnLabel">Waiting…</div>
+            <button id="pullBtn" class="primary" disabled>Pull</button>
+            <p id="eventMsg" class="msg"></p>
+
+            <div class="divider"></div>
+            <h4>Score</h4>
+            <div id="scoreList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <small>Accounts save to <code>data/users.json</code>. Leaderboard saves to <code>data/leaderboard.json</code>.</small>
+      </footer>
+    </div>
+
+    <!-- Admin Modal (unchanged) -->
+    <div id="adminModal" class="modal hidden">
+      <div class="modalCard">
+        <div class="modalHeader">
+          <div>
+            <h2>Admin Panel</h2>
+            <div class="hint">Role: <strong id="adminRoleLabel">none</strong></div>
+          </div>
+          <button id="adminCloseBtn" class="ghost">Close</button>
+        </div>
+
+        <div id="adminLoginView">
+          <div class="row">
+            <label>Enter Owner password OR Admin key OR Mod key</label>
+            <input id="adminSecretInput" type="password" placeholder="Owner/Admin/Mod secret" />
+          </div>
+          <button id="adminLoginBtn" class="primary">Login</button>
+          <p id="adminLoginMsg" class="msg"></p>
+        </div>
+
+        <div id="adminPanelView" class="hidden">
+          <div class="grid2">
+            <div class="box">
+              <h3>Live Event (Admin+)</h3>
+              <label class="toggle">
+                <input type="checkbox" id="adminEventToggle" />
+                <span>Enable Double Score</span>
+              </label>
+              <button id="adminApplyEventBtn" class="primary">Apply</button>
+              <p id="adminEventMsg" class="msg"></p>
+            </div>
+
+            <div class="box">
+              <h3>Tools</h3>
+              <button id="adminRefreshBtn" class="ghost">Refresh Rooms</button>
+              <button id="adminLogoutBtn" class="danger">Logout</button>
+              <p class="hint">Auto refresh every 2 seconds.</p>
+            </div>
+          </div>
+
+          <div id="ownerKeysBox" class="box hidden" style="margin-top:12px;">
+            <h3>Owner: Change Role Keys</h3>
+            <div class="grid2">
+              <div class="row">
+                <label>New Admin Key</label>
+                <input id="newAdminKey" placeholder="new admin key" />
+              </div>
+              <div class="row">
+                <label>New Mod Key</label>
+                <input id="newModKey" placeholder="new mod key" />
+              </div>
+            </div>
+            <button id="saveKeysBtn" class="primary">Save Keys</button>
+            <p id="keysMsg" class="msg"></p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="box" style="margin-top:12px;">
+            <h3>Unban by Name (Admin+)</h3>
+            <div class="grid2">
+              <div class="row">
+                <label>Room Code</label>
+                <input id="unbanRoomInput" placeholder="ABC123" maxlength="6" />
+              </div>
+              <div class="row">
+                <label>Exact Player Name</label>
+                <input id="unbanNameInput" placeholder="PlayerName" maxlength="16" />
+              </div>
+            </div>
+            <button id="unbanByNameBtn" class="ghost">Unban Name</button>
+            <p id="unbanMsg" class="msg"></p>
+          </div>
+
+          <div class="divider"></div>
+          <h3>Rooms</h3>
+          <div id="adminRoomsList" class="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>

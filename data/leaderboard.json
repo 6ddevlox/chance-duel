@@ -1,0 +1,28 @@
+{
+  "players": {
+    "b9a8d51ab2ca4f418227879f59a89269": {
+      "deviceId": "b9a8d51ab2ca4f418227879f59a89269",
+      "name": "Host",
+      "points": 8,
+      "wins": 5,
+      "games": 15,
+      "lastUpdated": "2025-12-24T05:15:09.411Z"
+    },
+    "9232d06a67584736ac4bc6b2f8f4027e": {
+      "deviceId": "9232d06a67584736ac4bc6b2f8f4027e",
+      "name": "Host",
+      "points": 1,
+      "wins": 1,
+      "games": 3,
+      "lastUpdated": "2025-12-24T20:37:37.708Z"
+    },
+    "e26a18dc51f54f3ca0501aa162bd4bf6": {
+      "deviceId": "e26a18dc51f54f3ca0501aa162bd4bf6",
+      "name": "OK",
+      "points": 0,
+      "wins": 0,
+      "games": 0,
+      "lastUpdated": "2025-12-24T20:39:13.675Z"
+    }
+  }
+}

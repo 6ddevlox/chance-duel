@@ -1,0 +1,16 @@
+{
+  "name": "chance-duel",
+  "version": "1.0.0",
+  "description": "Multiplayer chance mini-game (safe party game) with rooms + turns",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "socket.io": "^4.7.5"
+  }
+}

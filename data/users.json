@@ -1,0 +1,14 @@
+{
+  "usersById": {
+    "u_abs3hdsdtrrl6hsjrsq1w9": {
+      "id": "u_abs3hdsdtrrl6hsjrsq1w9",
+      "username": "amir",
+      "passHash": "$2b$10$uriCbkDmc/pbb2RSVozp8eV4aVGKKq1rbvzB5G/6pztR0PIXGHudC",
+      "createdAt": "2025-12-24T20:52:27.392Z",
+      "lastLoginAt": null
+    }
+  },
+  "idByUsername": {
+    "amir": "u_abs3hdsdtrrl6hsjrsq1w9"
+  }
+}
